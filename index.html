@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets Overleaf & Google AI Studio | M1 Didactique FLE</title>
+
+  <!-- Google Fonts: Inter, JetBrains Mono, Space Grotesk, Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+            arabic: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b1120',
+            surface: '#0f172a',
+            surfaceLight: '#1e293b',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    .ar-text {
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl;
+      text-align: right;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+    }
+    .bento-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1.5rem;
+      backdrop-filter: blur(16px);
+      transition: all 0.25s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 16px 40px -15px rgba(56, 189, 248, 0.15);
+    }
+    .terminal-box {
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .task-checkbox:checked + label {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; font-size: 12px !important; }
+      .no-print { display: none !important; }
+      .bento-card { border: 1px solid #cbd5e1 !important; background: none !important; color: #000 !important; }
+      .terminal-box { background: #f8fafc !important; color: #000 !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Header -->
+  <header class="no-print border-b border-white/10 bg-slate-950/80 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center font-bold text-sky-400 text-lg font-display">BZ</span>
+        <div>
+          <span class="text-sm sm:text-base font-extrabold text-white block">Université de Biskra</span>
+          <span class="text-xs text-slate-400 font-mono">Département des Lettres &amp; Langue Française • M1 Didactique</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="downloadHtml" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 transition-colors flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4 text-sky-400"></i>
+          <span class="hidden sm:inline">Télécharger HTML</span>
+        </button>
+        <button id="savePdf" type="button" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs sm:text-sm font-semibold text-sky-300 transition-colors flex items-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Imprimer / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-4xl mx-auto px-5 py-10 space-y-14">
+
+    <!-- Top Badge & Course Context -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-mono text-sky-300">
+          Module : Logiciels Open Source (LOS)
+        </span>
+        <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300">
+          Niveau : Master 1 Didactique du FLE
+        </span>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/90 border border-white/10 flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 mt-1">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-1 text-sm text-slate-300">
+          <p class="font-bold text-white text-base">Présentation pédagogique du module :</p>
+          <p class="leading-relaxed">
+            Ce document réunit les deux volets pratiques du module : la <strong>Section 1</strong> (Projet obligatoire noté sur 10 points) et la <strong>Section 2</strong> (Projets complémentaires et bonus récompensant l'initiative personnelle).
+          </p>
+          <p class="text-xs text-slate-400 ar-text pt-2 border-t border-white/5">
+            يحدد هذا الدليل شروط الواجب التطبيقي الإلزامي (Section 1 على 10 نقاط)، يليه قسم الأعمال الإضافية والتحفيزية (Section 2) للطلبة الراغبين في التميز.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1 : PROJET OBLIGATOIRE (10 POINTS) -->
+    <!-- ========================================== -->
+    <div class="relative">
+      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+        <div class="w-full border-t border-sky-500/30"></div>
+      </div>
+      <div class="relative flex justify-center">
+        <span class="px-6 py-2 rounded-full bg-sky-500/20 border-2 border-sky-400 text-sky-300 text-sm font-black font-display tracking-wider uppercase shadow-lg shadow-sky-950">
+          SECTION 1 : PROJET OBLIGATOIRE (BARÈME : 10 POINTS)
+        </span>
+      </div>
+    </div>
+
+    <!-- Section 1 Content -->
+    <div class="space-y-10">
+
+      <!-- Topic Card -->
+      <section class="bento-card p-6 sm:p-8 space-y-4 border-sky-400/30">
+        <div class="flex items-center justify-between flex-wrap gap-2 text-xs font-mono text-slate-400 border-b border-white/10 pb-3">
+          <span class="text-sky-400 font-bold flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-4 h-4"></i> SUJET OFFICIEL DU RAPPORT (3 À 5 PAGES)
+          </span>
+          <span>Modalité : Travail individuel</span>
+        </div>
+
+        <div class="space-y-3">
+          <h2 class="text-xl sm:text-2xl font-black text-white font-serif leading-snug">
+            « L'évaluation formative et la remédiation pédagogique en FLE : Expérimentation d'une grille critériée générée via Google AI Studio et rédigée sous Overleaf »
+          </h2>
+          <div class="p-4 rounded-xl bg-slate-950/80 border border-white/5 space-y-2 text-sm text-slate-300">
+            <p><strong>Objectif didactique :</strong> Tester la pertinence d'un grand modèle linguistique (Google AI Studio) dans l'élaboration d'une grille critériée d'évaluation pour une tâche d'expression écrite tirée du manuel algérien (4e AM ou 1re AS), tout en adoptant une posture réflexive et critique sur les résultats.</p>
+            <p class="ar-text text-xs text-slate-400 border-t border-white/5 pt-2">
+              <strong>الهدف:</strong> اختبار قدرة الذكاء الاصطناعي على توليد شبكة تقييم معيارية لنشاط تعبير كتابي من المنهاج الجزائري، مع فحص ونقد النتائج بطريقة أكاديمية.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checklist: 20 Essential Thesis Requirements -->
+      <section class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between flex-wrap gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-white">
+              Cahier des charges : Les 20 éléments obligatoires
+            </h3>
+            <p class="text-sm text-slate-400">
+              Ces commandes correspondent exactement aux standards requis pour votre futur mémoire de Master.
+            </p>
+          </div>
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300">
+            20 Éléments vérifiables
+          </span>
+        </div>
+
+        <div class="space-y-6 text-sm">
+
+          <!-- 1. Structure & Organisation -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-mono text-sky-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-4 h-4"></i> 1. Structure et Organisation du Document
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t1" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t1" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">01. Page de titre (Page de garde)</span>
+                  Conception d'une page officielle : Université, Faculté, Département, Titre du mémoire, Nom de l'étudiant, Encadrant, Année universitaire.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t2" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t2" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">02. Table des matières automatique</span>
+                  Génération dynamique du sommaire avec mise à jour automatique des numéros de pages via <code class="font-mono-code text-xs text-sky-300">\tableofcontents</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t3" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t3" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">03. Pagination différenciée</span>
+                  Numérotation en chiffres romains (<code class="font-mono-code text-xs">roman</code>) pour les pages préliminaires et en chiffres arabes (<code class="font-mono-code text-xs">arabic</code>) pour le corps du texte.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t4" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t4" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">04. Sauts de page nets</span>
+                  Séparation nette entre les sections majeures à l'aide de la commande <code class="font-mono-code text-xs text-sky-300">\newpage</code> (sans insertions manuelles de lignes vides).
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t5" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t5" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">05. Hiérarchie des sections</span>
+                  Structuration logique à 3 niveaux : <code class="font-mono-code text-xs text-sky-300">\section{}</code>, <code class="font-mono-code text-xs text-sky-300">\subsection{}</code>, et <code class="font-mono-code text-xs text-sky-300">\subsubsection{}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t6" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t6" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">06. En-têtes et pieds de page</span>
+                  Affichage automatique du titre de la section en haut de chaque page et du numéro de page en bas, configuré avec l'extension <code class="font-mono-code text-xs text-sky-300">fancyhdr</code>.
+                </label>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 2. Typographie & Normes FLE -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-mono text-teal-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+              <i data-lucide="type" class="w-4 h-4"></i> 2. Typographie et Normes Rédactionnelles FLE
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t7" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t7" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">07. Typographie française (Babel)</span>
+                  Activation du module <code class="font-mono-code text-xs text-sky-300">\usepackage[french]{babel}</code> assurant la gestion automatique des espacements et des guillemets français « ».
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t8" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t8" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">08. Mise en valeur conceptuelle (Gras)</span>
+                  Mise en relief des concepts didactiques majeurs (ex. <em>évaluation diagnostique</em>, <em>remédiation</em>) via <code class="font-mono-code text-xs text-sky-300">\textbf{...}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t9" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t9" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">09. Termes d'emprunt (Italique)</span>
+                  Formatage en italique des termes d'origine étrangère ou notions spécialisées via la commande <code class="font-mono-code text-xs text-sky-300">\textit{...}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t10" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t10" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">10. Nuances de couleurs académiques</span>
+                  Personnalisation sobre de certains liens ou intitulés à l'aide de l'extension <code class="font-mono-code text-xs text-sky-300">xcolor</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t11" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t11" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">11. Notes de bas de page</span>
+                  Insertion d'éclaircissements terminologiques ou de références contextuelles numérotées via <code class="font-mono-code text-xs text-sky-300">\footnote{...}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t12" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t12" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">12. Encadré de synthèse didactique</span>
+                  Mise en valeur d'une définition clé (ex. <em>la transposition didactique</em>) à l'intérieur d'une boîte délimitée (<code class="font-mono-code text-xs text-sky-300">tcolorbox</code> ou équivalent).
+                </label>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3. Listes, Tableaux & Illustrations -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+              <i data-lucide="table" class="w-4 h-4"></i> 3. Données Didactiques, Tableaux et Figures
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t13" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t13" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">13. Liste des objectifs de recherche</span>
+                  Énumération non ordonnée des objectifs pédagogiques à travers l'environnement <code class="font-mono-code text-xs text-sky-300">\begin{itemize}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t14" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t14" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">14. Liste ordonnée des hypothèses</span>
+                  Séquençage ordonné des hypothèses de travail via l'environnement <code class="font-mono-code text-xs text-sky-300">\begin{enumerate}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t15" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t15" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">15. Capture d'écran (Figure centrée)</span>
+                  Insertion d'une capture réelle montrant votre interaction sur <em>Google AI Studio</em> dans un environnement <code class="font-mono-code text-xs text-sky-300">figure</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t16" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t16" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">16. Grille critériée d'évaluation (Tableau)</span>
+                  Conception d'un tableau synthétique présentant critères minimaux et critères de perfectionnement via l'environnement <code class="font-mono-code text-xs text-sky-300">table / tabular</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t17" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t17" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">17. Renvois croisés automatiques</span>
+                  Appel automatique des figures et tableaux dans le texte à l'aide des balises <code class="font-mono-code text-xs text-sky-300">\label{...}</code> et <code class="font-mono-code text-xs text-sky-300">\ref{...}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t18" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t18" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">18. Légendes descriptives complètes</span>
+                  Attribution obligatoire d'un titre et d'une source pour chaque élément visuel à l'aide de <code class="font-mono-code text-xs text-sky-300">\caption{...}</code>.
+                </label>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 4. Références & Rigueur Scientifique -->
+          <div class="space-y-3">
+            <h4 class="text-xs font-mono text-purple-400 uppercase tracking-wider font-bold flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-4 h-4"></i> 4. Références Académiques et Code Source
+            </h4>
+            <div class="grid sm:grid-cols-2 gap-3">
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t19" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t19" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">19. Citation d'auteur en retrait</span>
+                  Intégration d'une citation directe d'un didacticien (ex. Scallon, Cuq, Brousseau) formatée dans un bloc dédié via <code class="font-mono-code text-xs text-sky-300">\begin{quote}</code>.
+                </label>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-950/60 border border-white/5 flex items-start gap-3">
+                <input type="checkbox" id="t20" class="task-checkbox mt-1 w-4 h-4 accent-sky-400 rounded">
+                <label for="t20" class="cursor-pointer text-slate-200">
+                  <span class="font-bold text-white block">20. Bibliographie et annotations du code</span>
+                  Présentation finale de deux références aux normes universitaires, complétée par 3 commentaires méthodologiques (<code class="font-mono-code text-xs text-sky-300">%</code>) dans le fichier source .tex.
+                </label>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Expérimentation & Prompt Recommandé -->
+      <section class="p-6 sm:p-8 rounded-3xl bg-slate-950 border border-white/10 space-y-4">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-3 w-full">
+            <div>
+              <h3 class="text-lg font-bold text-white">Protocole d'expérimentation sur Google AI Studio</h3>
+              <p class="text-xs text-slate-400">Accédez à <span class="font-mono-code text-sky-300">aistudio.google.com</span>, puis testez la consigne ci-dessous :</p>
+            </div>
+
+            <div class="terminal-box p-4 text-xs sm:text-sm text-slate-300 space-y-2">
+              <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                <span class="text-slate-400 font-mono text-xs">Prompt recommandé pour l'expérimentation :</span>
+                <button class="copy-btn px-3 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-mono text-xs transition-colors" data-copy="Agis en tant qu'expert en didactique du FLE en contexte algérien. À partir d'une consigne de production écrite issue du manuel scolaire de 4e Année Moyenne (ex. la rédaction d'un plaidoyer sur la préservation de l'environnement), élabore une grille critériée d'évaluation formative (critères minimaux et critères de perfectionnement). Ensuite, simule deux erreurs récurrentes d'apprenants algériens (interférences sociolinguistiques ou syntaxiques), propose une remédiation adaptée, en faisant une brève référence didactique à l'effet Topaze lors de l'analyse des erreurs.">
+                  Copier le prompt
+                </button>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-slate-300 text-xs sm:text-sm leading-relaxed">
+Agis en tant qu'expert en didactique du FLE en contexte algérien. À partir d'une consigne de production écrite issue du manuel scolaire de 4e Année Moyenne (ex. la rédaction d'un plaidoyer sur la préservation de l'environnement), élabore une grille critériée d'évaluation formative (critères minimaux et critères de perfectionnement). 
+
+Ensuite, simule deux erreurs récurrentes d'apprenants algériens (interférences sociolinguistiques ou syntaxiques), propose une remédiation adaptée, en faisant une brève référence didactique à l'effet Topaze lors de l'analyse des erreurs.</pre>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 space-y-1">
+              <span class="font-bold flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i> Consigne d'analyse critique :
+              </span>
+              <p>
+                Vous devez examiner avec recul les éléments fournis par le modèle. L'intégration de la grille doit être accompagnée d'une discussion sur la pertinence réelle des critères face aux besoins des classes de FLE en Algérie.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Grading Rubric (10 Points) -->
+      <section class="bento-card p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+          <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold font-mono">10</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-white">Barème d'évaluation de la Section 1 (Sur 10 points)</h3>
+            <p class="text-xs text-slate-400">Grille critériée d'évaluation du projet obligatoire</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-bold text-white block">1. Rigueur technique et structuration LaTeX</span>
+              <p class="text-xs text-slate-400">
+                Respect des 20 éléments du cahier des charges, compilation sans erreur bloquante, structure rigoureuse du préambule et cohérence de la mise en page.
+              </p>
+            </div>
+            <span class="px-3.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs shrink-0">3.5 Points</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-bold text-white block">2. Pertinence didactique et recul critique</span>
+              <p class="text-xs text-slate-400">
+                Ancrage dans le programme scolaire algérien, qualité de la grille critériée, identification documentée des limites du modèle d'IA et propositions de remédiation adaptées.
+              </p>
+            </div>
+            <span class="px-3.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs shrink-0">3.5 Points</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-bold text-white block">3. Authenticité et progression (Historique Overleaf)</span>
+              <p class="text-xs text-slate-400">
+                Examen de l'historique des modifications dans Overleaf témoignant d'une démarche de rédaction continue et personnelle (absence de plagiat d'un modèle externe préfabriqué).
+              </p>
+            </div>
+            <span class="px-3.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs shrink-0">1.5 Point</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950/60 border border-white/5 flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <span class="font-bold text-white block">4. Communication académique et démarche réflexive</span>
+              <p class="text-xs text-slate-400">
+                Transmission d'un courriel institutionnel conforme aux standards universitaires, accompagné des quatre réponses méthodologiques détaillées.
+              </p>
+            </div>
+            <span class="px-3.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs shrink-0">1.5 Point</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Protocol of Submission -->
+      <section class="bento-card p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-3 border-b border-white/10 pb-4">
+          <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+            <i data-lucide="mail-check" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <h3 class="text-xl font-bold text-white">Modalités d'envoi et de partage</h3>
+            <p class="text-xs text-slate-400">Partagez votre projet Overleaf en mode révision et adressez votre courriel selon le canevas suivant :</p>
+          </div>
+        </div>
+
+        <div class="terminal-box p-4 text-xs sm:text-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2 text-slate-400">
+            <span>Modèle de courriel officiel à copier :</span>
+            <button class="copy-btn px-3 py-1 rounded bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-mono text-xs transition-colors" data-copy="Monsieur l'Enseignant,
+
+Je vous prie de trouver ci-après le lien de partage vers mon projet Overleaf correspondant à la Section 1 du module LOS :
+Lien Overleaf (accès révision / édition) : [INSÉRER LE LIEN OVERLEAF ICI]
+
+Voici le résumé de ma démarche méthodologique :
+1. Origine du document source : (Indiquer si le projet a été composé à partir d'un document vierge ou adapté d'un canevas de base).
+2. Expérimentation Google AI Studio : (Indiquer la tâche du manuel scolaire sélectionnée et résumer la grille critériée générée).
+3. Discussion didactique des résultats : (Préciser deux limites constatées dans les réponses du modèle et la manière dont vous avez ajusté la remédiation).
+4. Apport personnel pour le mémoire : (Expliquer l'utilité des compétences acquises sous LaTeX dans la perspective de votre futur mémoire).
+
+Je reste à votre disposition pour toute précision et vous prie d'agréer, Monsieur l'Enseignant, mes salutations distinguées.
+
+Nom : [Votre Nom]
+Prénom : [Votre Prénom]
+Matricule : [Votre Numéro d'inscription]
+Groupe : [Votre Groupe]">
+              Copier le courriel
+            </button>
+          </div>
+          <pre class="whitespace-pre-wrap font-sans text-slate-300 text-xs leading-relaxed">
+Monsieur l'Enseignant,
+
+Je vous prie de trouver ci-après le lien de partage vers mon projet Overleaf correspondant à la Section 1 du module LOS :
+Lien Overleaf (accès révision / édition) : [INSÉRER LE LIEN OVERLEAF ICI]
+
+Voici le résumé de ma démarche méthodologique :
+1. Origine du document source : (Indiquer si le projet a été composé à partir d'un document vierge ou adapté d'un canevas de base).
+2. Expérimentation Google AI Studio : (Indiquer la tâche du manuel scolaire sélectionnée et résumer la grille critériée générée).
+3. Discussion didactique des résultats : (Préciser deux limites constatées dans les réponses du modèle et la manière dont vous avez ajusté la remédiation).
+4. Apport personnel pour le mémoire : (Expliquer l'utilité des compétences acquises sous LaTeX dans la perspective de votre futur mémoire).
+
+Je reste à votre disposition pour toute précision et vous prie d'agréer, Monsieur l'Enseignant, mes salutations distinguées.
+
+Nom : [Votre Nom]
+Prénom : [Votre Prénom]
+Matricule : [Votre Numéro d'inscription]
+Groupe : [Votre Groupe]</pre>
+        </div>
+      </section>
+
+    </div>
+    <!-- END OF SECTION 1 -->
+
+
+    <!-- ======================================================= -->
+    <!-- SECTION 2 : PROJETS COMPLÉMENTAIRES & BONUS (OPTIONNELS) -->
+    <!-- ======================================================= -->
+    <div class="relative pt-8">
+      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+        <div class="w-full border-t border-purple-500/40"></div>
+      </div>
+      <div class="relative flex justify-center">
+        <span class="px-6 py-2 rounded-full bg-purple-500/20 border-2 border-purple-400 text-purple-300 text-sm font-black font-display tracking-wider uppercase shadow-lg shadow-purple-950">
+          SECTION 2 : PROJETS COMPLÉMENTAIRES &amp; BONUS (OPTIONNELS)
+        </span>
+      </div>
+    </div>
+
+    <!-- Section 2 Content -->
+    <div class="space-y-8">
+
+      <!-- Intro Card for Section 2 -->
+      <section class="p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-purple-500/25 space-y-2">
+        <div class="flex items-center gap-2.5 text-purple-400 font-bold text-base">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span>Travaux d'initiative personnelle (Bonus à l'évaluation) :</span>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Pour les étudiants désireux d'aller plus loin et d'enrichir leur portefeuille professionnel, deux travaux libres sont proposés ci-dessous. Ces projets sont <strong>totalement facultatifs</strong>. L'évaluation tiendra compte de <strong>l'originalité, de l'effort visible et de la touche personnelle</strong> investie dans chaque réalisation.
+        </p>
+        <p class="ar-text text-xs text-slate-400 pt-1 border-t border-white/5">
+          مشاريع إضافية غير إلزامية للطلبة الراغبين في التميز واكتساب مهارات عملية؛ التقييم سيركز على <strong>اللمسة الخاصة، الإتقان، والجهد المبذول</strong>.
+        </p>
+      </section>
+
+      <!-- The Two Practical Works -->
+      <div class="grid sm:grid-cols-2 gap-6">
+
+        <!-- Work A: Fiche Pédagogique / Série d'exercices -->
+        <div class="bento-card p-6 sm:p-7 space-y-5 border-emerald-500/30 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-mono text-emerald-300 font-bold">
+                Travail A • Projet Pratique
+              </span>
+              <i data-lucide="file-check-2" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xl font-black text-white leading-snug">
+                Conception d'une Série d'Exercices Réelle (Fiche d'Activités FLE)
+              </h3>
+              <p class="text-xs text-slate-400 font-mono">
+                Destinée à une classe réelle (CEM, Lycée ou Cours de soutien)
+              </p>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Mettez-vous dans la peau de l'enseignant que vous êtes (ou que vous serez la semaine prochaine). Concevez sous LaTeX une <strong>fiche de travaux dirigés ou d'exercices</strong> (1 à 2 pages) d'une qualité graphique irréprochable, directement prête à être imprimée et distribuée à vos élèves.
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-white/5 space-y-2 text-xs text-slate-300">
+              <span class="font-bold text-emerald-400 block flex items-center gap-1.5">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i> Éléments d'appréciation :
+              </span>
+              <ul class="space-y-1 list-disc list-inside text-slate-400">
+                <li>Clarté des consignes didactiques et aération du document.</li>
+                <li>Utilisation de boîtes d'exercices soignées (<code class="font-mono-code text-[11px] text-emerald-300">tcolorbox</code>).</li>
+                <li>Espaces d'écriture bien dosés pour les réponses des apprenants.</li>
+                <li>Qualité visuelle qui donne réellement envie d'apprendre.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/5 text-xs text-slate-400 ar-text">
+            💡 <strong>فكرة المشروع:</strong> صمم ورقة تمارين حقيقية ومبهرة بصرياً لتلاميذك في المتوسط أو الثانوي كأنك ستطبعها وتوزعها عليهم الأسبوع القادم.
+          </div>
+        </div>
+
+        <!-- Work B: CV Académique & Professionnel -->
+        <div class="bento-card p-6 sm:p-7 space-y-5 border-sky-500/30 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-mono text-sky-300 font-bold">
+                Travail B • Profil Professionnel
+              </span>
+              <i data-lucide="user-check" class="w-5 h-5 text-sky-400"></i>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xl font-black text-white leading-snug">
+                Conception d'un Curriculum Vitae Académique &amp; Enseignant
+              </h3>
+              <p class="text-xs text-slate-400 font-mono">
+                Format LaTeX (ModernCV ou mise en page personnalisée)
+              </p>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Le CV d'un enseignant-chercheur en didactique ne ressemble pas à un CV classique. Concevez un <strong>Curriculum Vitae d'une page sous LaTeX</strong>, d'une élégance typographique parfaite, prêt à être utilisé pour postuler dans des établissements privés, des vacations ou des candidatures académiques (Master/Doctorat).
+            </p>
+
+            <div class="p-3.5 rounded-xl bg-slate-950/80 border border-white/5 space-y-2 text-xs text-slate-300">
+              <span class="font-bold text-sky-400 block flex items-center gap-1.5">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i> Éléments d'appréciation :
+              </span>
+              <ul class="space-y-1 list-disc list-inside text-slate-400">
+                <li>Hiérarchisation sobre des compétences pédagogiques et linguistiques.</li>
+                <li>Mise en valeur de vos expériences d'enseignement ou de stages.</li>
+                <li>Harmonie des polices, des espacements et de la palette de couleurs.</li>
+                <li>Rendu sobre, professionnel et conforme aux normes internationales.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/5 text-xs text-slate-400 ar-text">
+            💡 <strong>فكرة المشروع:</strong> صمم سيرتك الذاتية الأكاديمية والمهنية باللاتيك بدقة فائقة لتكون جاهزة لتقديمها في المدارس الخاصة أو المسابقات الجامعية.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Submission Note for Section 2 -->
+      <div class="p-4 rounded-xl bg-slate-950 border border-purple-500/20 text-xs text-slate-300 flex items-center gap-3">
+        <i data-lucide="help-circle" class="w-5 h-5 text-purple-400 shrink-0"></i>
+        <span>
+          <strong>Modalité de remise des travaux de la Section 2 :</strong> Vous pouvez intégrer ces fichiers directement dans le même projet Overleaf (par exemple sous les noms <code class="font-mono-code text-purple-300">serie_exercices.tex</code> ou <code class="font-mono-code text-purple-300">mon_cv.tex</code>) et le signaler dans le corps de votre courriel lors de la remise.
+        </span>
+      </div>
+
+    </div>
+    <!-- END OF SECTION 2 -->
+
+    <!-- Footer -->
+    <footer class="pt-10 border-t border-white/10 text-center space-y-2 text-slate-400 text-xs">
+      <div class="font-bold text-white text-sm">
+        Département des Lettres &amp; Langue Française • Faculté des Lettres et des Langues • Université de Biskra
+      </div>
+      <p class="font-mono text-slate-500">
+        Initiation aux environnements numériques libres et à la méthodologie de recherche sous LaTeX.
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- Interactive Logic -->
+  <script>
+    lucide.createIcons();
+
+    // Download HTML
+    document.getElementById('downloadHtml').addEventListener('click', function () {
+      const source = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([source], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'projets-overleaf-los.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Print to PDF
+    document.getElementById('savePdf').addEventListener('click', function () {
+      window.print();
+    });
+
+    // Copy Button with visual feedback
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const text = btn.getAttribute('data-copy') || '';
+        navigator.clipboard.writeText(text).then(() => {
+          const original = btn.textContent;
+          btn.textContent = '✓ Copié !';
+          btn.classList.add('bg-emerald-500', 'text-white');
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove('bg-emerald-500', 'text-white');
+          }, 2000);
+        });
+      });
+    });
+
+    // LocalStorage Checkbox Persistence
+    document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+      const savedState = localStorage.getItem('sec1_task_' + checkbox.id);
+      if (savedState === 'true') {
+        checkbox.checked = true;
+      }
+      checkbox.addEventListener('change', () => {
+        localStorage.setItem('sec1_task_' + checkbox.id, checkbox.checked);
+      });
+    });
+  </script>
+</body>
+</html>
